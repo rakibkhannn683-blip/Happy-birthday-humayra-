@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Birthday Wish</title>
+
+<style>
+body{
+    margin:0;
+    background:#0f172a;
+    color:white;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.page{
+    position:absolute;
+    width:100%;
+    padding:20px;
+}
+
+.hidden{
+    display:none;
+}
+
+button{
+    padding:18px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#0f172a;
+}
+
+#message{
+    max-width:700px;
+    line-height:1.8;
+    font-size:20px;
+}
+
+.emoji{
+    position:absolute;
+    font-size:30px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="page1" class="page">
+    <h1>Hello Miss Humu! ✨</h1>
+</div>
+
+<div id="page2" class="page hidden">
+    <h2>Press and Hold ❤️</h2>
+    <br>
+    <button id="holdBtn">Touch Here</button>
+</div>
+
+<div id="page3" class="page hidden">
+    <div id="message">
+
+        <h1>HBD Khala Amma 🎂</h1>
+
+        <p>
+        Apner jibon er nirdharito somoy theke 1 ti bosor kome gelo. 😞
+        <br><br>
+
+        Allah apnake nek hayat dan koruk. 🤲
+
+        <br><br>
+
+        Pichoner din gulor cheye samner din gulo aro sohoj o borkotomoy kore dik. 🌿
+
+        <br><br>
+
+        Apner moner shokol nek asha o dua purno koruk. Ameen. ✨
+
+        <br><br>
+
+        🌙 Shuvo Jonmodin. 🎂
+        </p>
+
+    </div>
+</div>
+
+<script>
+
+// Page 1 -> Page 2
+setTimeout(function(){
+
+document.getElementById("page1").classList.add("hidden");
+
+document.getElementById("page2").classList.remove("hidden");
+
+},4000);
+
+
+// Hold Logic
+var timer;
+
+var btn = document.getElementById("holdBtn");
+
+btn.addEventListener("mousedown",startHold);
+btn.addEventListener("touchstart",startHold);
+
+btn.addEventListener("mouseup",cancelHold);
+btn.addEventListener("mouseleave",cancelHold);
+btn.addEventListener("touchend",cancelHold);
+
+function startHold(){
+
+if(navigator.vibrate){
+navigator.vibrate(200);
+}
+
+timer=setTimeout(function(){
+
+document.getElementById("page2").classList.add("hidden");
+
+document.getElementById("page3").classList.remove("hidden");
+
+emojiRain();
+
+},2000);
+
+}
+
+function cancelHold(){
+clearTimeout(timer);
+}
+
+
+// Emoji Rain
+function emojiRain(){
+
+var emojis=["2️⃣","5️⃣"]
+
+for(let i=0;i<40;i++){
+
+let e=document.createElement("div");
+
+e.className="emoji";
+
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+e.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(e);
+
+setTimeout(function(){
+e.remove();
+},4000);
+
+}
+}
+</script>
+
+</body>
+</html>
